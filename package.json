@@ -1,0 +1,13 @@
+{
+  "name": "wordpress-openai-lead-chatbot",
+  "version": "1.0.0",
+  "description": "Embeddable WordPress AI chatbot with OpenAI answers and lead generation.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node server.js --sync"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

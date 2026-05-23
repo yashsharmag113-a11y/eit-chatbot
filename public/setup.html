@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chatbot Setup</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f6f8fb;
+        color: #14213d;
+      }
+
+      main {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 42px 18px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 34px;
+        line-height: 1.1;
+      }
+
+      p {
+        margin: 0 0 24px;
+        color: #526070;
+        line-height: 1.55;
+      }
+
+      form {
+        display: grid;
+        gap: 14px;
+        padding: 20px;
+        border: 1px solid #dce4ed;
+        border-radius: 8px;
+        background: white;
+      }
+
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #cbd5df;
+        border-radius: 6px;
+        padding: 12px;
+        font: 15px Arial, sans-serif;
+      }
+
+      button {
+        border: 0;
+        border-radius: 6px;
+        padding: 12px 14px;
+        background: #146c94;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .status {
+        min-height: 22px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Chatbot Setup</h1>
+      <p>Paste your new OpenAI secret key and website details. This page works only on your computer.</p>
+
+      <form id="setupForm">
+        <label>
+          OpenAI Secret Key
+          <input name="openaiApiKey" type="password" placeholder="sk-proj-..." required>
+        </label>
+        <label>
+          WordPress Website URL
+          <input name="wordpressUrl" type="url" placeholder="https://yourwebsite.com" required>
+        </label>
+        <label>
+          Business Name
+          <input name="businessName" placeholder="Your business name" required>
+        </label>
+        <label>
+          Bot Name
+          <input name="botName" value="Website Assistant">
+        </label>
+        <button type="submit">Save Setup</button>
+        <div class="status" id="status"></div>
+      </form>
+    </main>
+
+    <script>
+      const form = document.querySelector("#setupForm");
+      const status = document.querySelector("#status");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        status.textContent = "Saving...";
+        const payload = Object.fromEntries(new FormData(form).entries());
+
+        try {
+          const response = await fetch("/api/setup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Setup failed");
+          status.textContent = "Saved. Now open /demo.html and test the chatbot.";
+          form.reset();
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>
